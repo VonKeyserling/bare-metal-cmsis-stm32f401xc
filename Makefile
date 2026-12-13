@@ -1,6 +1,5 @@
 # DIRECTORIES
 INCLUDE_DIRS = include
-LIBRARY_DIRS = lib
 SOURCE_DIRS  = src
 BUILD_DIR    = build
 
@@ -12,7 +11,7 @@ CC      = arm-none-eabi-gcc
 OBJCOPY = arm-none-eabi-objcopy
 
 # SOURCES & OBJECTS
-SRCS = $(shell find $(SOURCE_DIRS) $(LIBRARY_DIRS) -name '*.c')
+SRCS = $(shell find $(SOURCE_DIRS) -name '*.c')
 OBJS = $(patsubst %.c, $(BUILD_DIR)/%.o, $(SRCS))
 DEPS = $(OBJS:.o=.d)
 

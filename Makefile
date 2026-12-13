@@ -23,6 +23,7 @@ CFLAGS += -std=gnu11
 CFLAGS += -D$(STM_DEVICE)
 CFLAGS += $(addprefix -I, $(INCLUDE_DIRS))
 CFLAGS += -g -Wall -Wextra
+CFLAGS += -Og -ffunction-sections -fdata-sections
 CFLAGS += -MMD -MP
 
 # LINKER FLAGS
@@ -30,7 +31,7 @@ LDFLAGS  = -mcpu=cortex-m4 -mthumb
 LDFLAGS += -mfpu=fpv4-sp-d16 -mfloat-abi=hard
 LDFLAGS += -nostdlib -lgcc
 LDFLAGS += -T linker.ld
-LDFLAGS += -Wl,-Map=$(BUILD_DIR)/memory.map
+LDFLAGS += -Wl,--gc-sections,-Map=$(BUILD_DIR)/memory.map
 
 .PHONY: all clean flash reset
 

@@ -1,0 +1,13 @@
+CompileFlags:
+  Remove:
+    - -mthumb-interwork
+    - --specs=*
+    - -fconserve-stack
+  Add:
+    - --target=arm-none-eabi
+
+Diagnostics:
+  UnusedIncludes: None
+
+Completion:
+  HeaderInsertion: Never

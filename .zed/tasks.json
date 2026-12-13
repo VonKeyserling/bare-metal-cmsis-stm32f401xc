@@ -1,14 +1,18 @@
 [
   {
     "label": "Make All",
-    "command": "make",
+    "command": "make clean && make",
+    "hide": "on_success"
   },
   {
     "label": "Make Clean",
     "command": "make clean",
+    "hide": "on_success"
   },
   {
     "label": "Make and Flash STM32",
     "command": "make clean && make flash",
+    "use_new_terminal": true,
+    "hide": "on_success"
   },
 ]

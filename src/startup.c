@@ -1,22 +1,22 @@
 #include "startup.h"
 
-void Default_Handler() {
+void Default_Handler(void) {
   while (1) {
   }
 }
 
 void Reset_Handler(void) {
-  uint32_t *source_data = &_sidata;
-  uint32_t *destination_data = &_sdata;
+  uint32_t *src_addr = &_sidata;
+  uint32_t *dst_addr = &_sdata;
 
-  while (destination_data < &_edata) {
-    *destination_data++ = *source_data++;
+  while (dst_addr < &_edata) {
+    *dst_addr++ = *src_addr++;
   }
 
-  source_data = &_sbss;
+  src_addr = &_sbss;
 
-  while (source_data < &_ebss) {
-    *source_data++ = 0;
+  while (src_addr < &_ebss) {
+    *src_addr++ = 0;
   }
 
   SystemInit();

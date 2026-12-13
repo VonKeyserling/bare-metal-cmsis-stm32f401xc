@@ -1,6 +1,7 @@
 #include "cmsis/stm32f4xx.h" // IWYU pragma: keep
+#include "systick.h"
 
-int main() {
+int main(void) {
   RCC->AHB1ENR |= RCC_AHB1ENR_GPIOCEN;
 
   GPIOC->MODER &= ~(GPIO_MODER_MODE13);
@@ -9,8 +10,7 @@ int main() {
   while (1) {
     GPIOC->ODR ^= GPIO_ODR_OD13;
 
-    for (int i = 0; i < 180000; i++) {
-    }
+    systick_delay(1);
   }
 
   return 0;

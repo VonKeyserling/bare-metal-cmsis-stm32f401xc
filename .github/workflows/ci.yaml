@@ -1,0 +1,13 @@
+name: Continous Integration
+
+on:
+  push:
+    branches:
+      - "ci_cd_tutorial"
+
+jobs:
+  testing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Hello World"
+        run: "echo Hello World"

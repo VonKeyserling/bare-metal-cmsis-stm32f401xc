@@ -24,7 +24,6 @@ jobs:
       - name: Run Cppcheck
         run: |
           cppcheck \
-          --quiet \
           --enable=all \
           --inconclusive \
           -ilibs/cmsis \

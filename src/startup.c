@@ -6,7 +6,7 @@ void Default_Handler() {
 }
 
 void Reset_Handler(void) {
-  uint32_t *source_data = &_etext;
+  uint32_t *source_data = &_sidata;
   uint32_t *destination_data = &_sdata;
 
   while (destination_data < &_edata) {

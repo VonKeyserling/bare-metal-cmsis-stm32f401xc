@@ -6,6 +6,8 @@ MEMORY
   SRAM (rwx) : ORIGIN = 0x20000000, LENGTH = 64K
 }
 
+_Min_Stack_Size = 0x400;
+
 _estack = ORIGIN(SRAM) + LENGTH(SRAM);
 
 SECTIONS
@@ -13,11 +15,13 @@ SECTIONS
     .text :
     {
         KEEP(*(.isr_vector))
-        *(.text)
-        *(.rodata)
+        *(.text*)
+        *(.rodata*)
         . = ALIGN(4);
         _etext = .;
     }> FLASH
+
+    _sidata = LOADADDR(.data);
 
     .data :
     {
@@ -37,4 +41,11 @@ SECTIONS
         . = ALIGN(4);
         _ebss = .;
     }> SRAM
+
+    ._user_stack (NOLOAD) :
+    {
+        . = ALIGN(8);
+        . = . + _Min_Stack_Size;
+        . = ALIGN(8);
+    } > SRAM
 }

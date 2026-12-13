@@ -9,6 +9,7 @@ STM_DEVICE = STM32F401xC
 # TOOLCHAIN
 CC      = arm-none-eabi-gcc
 OBJCOPY = arm-none-eabi-objcopy
+SIZE    = arm-none-eabi-size
 
 # SOURCES & OBJECTS
 SRCS = $(shell find $(SOURCE_DIRS) -name '*.c')
@@ -27,8 +28,7 @@ CFLAGS += -MMD -MP
 # LINKER FLAGS
 LDFLAGS  = -mcpu=cortex-m4 -mthumb
 LDFLAGS += -mfpu=fpv4-sp-d16 -mfloat-abi=hard
-LDFLAGS += --specs=nosys.specs
-LDFLAGS += -nostdlib
+LDFLAGS += -nostdlib -lgcc
 LDFLAGS += -T linker.ld
 LDFLAGS += -Wl,-Map=$(BUILD_DIR)/memory.map
 
@@ -41,6 +41,7 @@ $(BUILD_DIR)/firmware.bin: $(BUILD_DIR)/firmware.elf
 
 $(BUILD_DIR)/firmware.elf: $(OBJS)
 	$(CC) $(OBJS) $(LDFLAGS) -o $@
+	$(SIZE) $@
 
 $(OBJS): $(BUILD_DIR)/%.o: %.c
 	@mkdir -p $(dir $@)

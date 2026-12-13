@@ -4,10 +4,16 @@ on:
   push:
     branches:
       - "ci_cd_tutorial"
+    paths-ignore:
+        - ".zed/*"
+        - "README.md"
+        - "LICENSE"
 
 jobs:
   testing:
     runs-on: ubuntu-latest
     steps:
-      - name: "Hello World"
-        run: "echo Hello World"
+      - uses: actions/checkout@v7
+      - name: cppcheck
+        uses: deep5050/cppcheck-action@main
+

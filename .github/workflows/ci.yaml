@@ -21,7 +21,8 @@ jobs:
         with:
           enable: all
           exclude_check: libs/cmsis
-          std: gnu11
+          std: c11
+          other_options: --quiet
           inconclusive: enable
           inline_suppression: disable
 

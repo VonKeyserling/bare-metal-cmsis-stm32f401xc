@@ -1,6 +1,6 @@
 # DIRECTORIES
-INCLUDE_DIRS = include
-SOURCE_DIRS  = src
+INCLUDE_DIRS = include libs
+SOURCE_DIRS  = src libs
 BUILD_DIR    = build
 
 # DEFINES

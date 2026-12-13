@@ -1,5 +1,5 @@
 #include "cmsis/stm32f4xx.h" // IWYU pragma: keep
-#include "systick.h"
+#include "device_drivers/systick/systick.h"
 
 int main(void) {
   RCC->AHB1ENR |= RCC_AHB1ENR_GPIOCEN;

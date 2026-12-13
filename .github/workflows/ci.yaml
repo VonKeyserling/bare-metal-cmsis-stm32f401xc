@@ -16,14 +16,21 @@ jobs:
       - name: Clone
         uses: actions/checkout@v7
 
-      - name: CppCheck
-        uses: deep5050/cppcheck-action@main
-        with:
-          enable: all
-          exclude_check: libs/cmsis
-          std: c11
-          other_options: --quiet
-          inconclusive: enable
-          inline_suppression: disable
+      - name: Install Cppcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cppcheck
+
+      - name: Run Cppcheck
+        run: |
+          cppcheck \
+          --quiet \
+          --enable=all \
+          --inconclusive \
+          -ilibs/cmsis \
+          --std=c11 \
+          --output-file=cppcheck_report.txt \
+          .
+
 
 

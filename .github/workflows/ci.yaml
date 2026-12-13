@@ -13,7 +13,15 @@ jobs:
   testing:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - name: cppcheck
+      - name: Clone
+        uses: actions/checkout@v7
+
+      - name: CppCheck
         uses: deep5050/cppcheck-action@main
+        with:
+          enable: all
+          exclude_check: libs/cmsis
+          inconclusive: enable
+          inline_suppression: disable
+
 

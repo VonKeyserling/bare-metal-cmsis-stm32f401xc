@@ -1,7 +1,7 @@
 [
   {
     "label": "Make All",
-    "command": "make clean && make",
+    "command": "make clean && bear -- make",
     "hide": "on_success"
   },
   {
